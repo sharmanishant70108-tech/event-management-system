@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <div class="dashboard-top">
+            <h3>Welcome, User!</h3>
+            <button type="button" onclick="window.location.href='/user/logout'">Logout</button>
+        </div>
+
+        <div class="user-details">
+            <h4>Your Details</h4>
+            <p><strong>Name:</strong> <%= user.name %></p>
+            <p><strong>Email:</strong>  <%= user.email %></p>
+            <p><strong>Phone:</strong>  <%= user.phone %></p>
+            <p><strong>Member Since:</strong><%= user.date %></p>
+        </div>
+
+        <div class="action-card">
+            <div class="action-tabs">
+                <button class="tab-btn active" data-target="enquire-panel">Enquire About Event</button>
+                <button class="tab-btn" data-target="history-panel">View Booking History</button>
+                <button class="tab-btn" data-target="promotion-panel">Buy Event Tickets</button>
+            </div>
+
+            <div id="enquire-panel" class="panel active">
+                <div class="book-event">
+                    <form id="booking-form" method="post" action="/user">
+                        <input type="hidden" name="name" value="<%= user.name %>">
+                        <input type="hidden" name="email" value="<%= user.email %>">
+                        <input type="hidden" name="phone" value="<%= user.phone %>">
+                        <label for="event-name">Event Name:</label>
+                        <input type="text" id="event-name" name="EventName" required>
+
+                        <label for="event-type">Event Type:</label>
+                        <select id="event-type" name="type" required>
+                            <option value="">Select an event type</option>
+                            <option value="conference">Conference</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="party">Party</option>
+                            <option value="concert">Concert</option>
+                        </select>
+
+                        <label for="event-location">Event Location:</label>
+                        <input type="text" id="event-location" name="location" required>
+
+                        <label for="event-date">Event Date:</label>
+                        <input type="date" id="event-date" name="date" required>
+
+                        <label for="event-details">Event Details:</label>
+                        <textarea id="event-details" name="details" rows="4" required></textarea>
+
+                        <button type="submit">Enquire</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="history-panel" class="panel">
+                <div class="booking-history">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Token</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                          <% if (booking && booking.length > 0) { %>
+                                <% booking.forEach((book) => { %>
+                                    <tr>
+                                    <td><%= book.token %></td>
+                                    <td><%= book.EventName %></td>
+                                    <td><%= book.EventType %></td>
+                                    <td><%= book.date %></td>
+                                    <td><%= book.status %></td>
+                                    </tr>
+                                <% }) %>
+                                <% } else { %>
+                                <tr>
+                                    <td style="text-align: center;" colspan="4">No bookings found</td>
+                                </tr>
+                                <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--review event section  -->
+    <div class="popup">
+        <!-- in future make a review section for the events user has attended
+        or event he booked full detail such as expenses -->
+    </div>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const panels = document.querySelectorAll('.panel');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                panels.forEach(panel => panel.classList.remove('active'));
+
+                button.classList.add('active');
+                const target = document.getElementById(button.dataset.target);
+                if (target) {
+                    target.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

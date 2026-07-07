@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Sign in — Event Management</title>
+        <link rel="stylesheet" href="/css/login.css" />
+    </head>
+    <body>
+        <main class="auth-page">
+            <div class="auth-center">
+                <div class="auth-card">
+                    <div class="auth-left">
+                        <div class="brand">
+                            <h1>Event Management</h1>
+                            <br>
+                        </div>
+
+                        <div class="tabs">
+                            <button id="login-btn" class="tab active" aria-pressed="true">Login</button>
+                            <button id="signup-btn" class="tab" aria-pressed="false">Sign Up</button>
+                        </div>
+
+                        <form id="login-form" class="form" method="post" action="/login">
+                            <p class="form-error"><%= loginError %></p>
+                            <label for="username">Email or Phone</label>
+                            <input id="username" name="username" type="text" required autocomplete="username" />
+
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" required autocomplete="current-password" />
+
+                            <div class="form-row">
+                                <label class="checkbox"><input type="checkbox" name="remember" /> Remember me</label>
+                                <a class="link" href="#">Forgot?</a>
+                            </div>
+
+                            <button type="submit" class="btn primary">Login</button>
+
+            
+                        </form>
+
+                        <form id="signup-form" class="form hidden signup-form" method="post" action="/login/signup"">
+                            <p class="form-error"><%= signupError %></p>
+                            <label for="new-name">Full name</label>
+                            <input id="new-name" name="name" type="text" required />
+
+                            <label for="new-email">Email</label>
+                            <input id="new-email" name="email" type="email" required autocomplete="email" />
+
+                            <label for="new-phone">Phone</label>
+                            <input id="new-phone" name="phone" type="tel" />
+
+                            <label for="new-password">Password</label>
+                            <input id="new-password" name="password" type="password" required autocomplete="new-password" />
+
+                            <button type="submit" class="btn primary">Create account</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <script>
+            window.activeTab = "<%= activeTab || 'login' %>";
+        </script>
+
+        <script src="/js/login.js"></script>
+            
+      
+    </body>
+</html>
